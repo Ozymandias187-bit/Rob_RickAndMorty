@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick and Morty - Login</title>
+
+    <link rel="stylesheet" href="./css/styles.css">
+    <button id="theme-toggle" style="margin-top: 10px;">🌙 Cambiar a Oscuro</button>
+
+</head>
+<body>
+
+    <div id="app">
+
+        <!-- ========== ENCABEZADO ========== -->
+        <header>
+            <h1>🪐 Rick and Morty</h1>
+            <p>Plataforma de personajes y episodios</p>
+        </header>
+
+        <!-- ========== SECCIÓN DE AUTENTICACIÓN ========== -->
+        <section id="auth-section">
+
+            <!-- ===== FORMULARIO DE LOGIN ===== -->
+            <div id="login-container">
+                <h2>Iniciar Sesión</h2>
+                <form id="login-form">
+                    <!-- Campo: Correo electrónico -->
+                    <div>
+                        <label for="login-email">Correo electrónico:</label>
+                        <input type="email" id="login-email" placeholder="ejemplo@correo.com" required>
+                    </div>
+
+                    <!-- Campo: Contraseña -->
+                    <div>
+                        <label for="login-password">Contraseña:</label>
+                        <input type="password" id="login-password" placeholder="Tu contraseña" required>
+                    </div>
+
+                    <!-- Botón para enviar el formulario -->
+                    <button type="submit">Ingresar</button>
+                </form>
+
+                <!-- Enlaces para cambiar de formulario -->
+                <p>
+                    ¿No tienes cuenta? <a href="#" id="show-register">Regístrate</a>
+                </p>
+                <p>
+                    <a href="#" id="show-recover">¿Olvidaste tu contraseña?</a>
+                </p>
+            </div>
+
+            <!-- ===== FORMULARIO DE REGISTRO ===== -->
+            <div id="register-container" style="display: none;">
+                <h2>Registro de Usuario</h2>
+                <form id="register-form">
+                    <!-- Campo: Nombre completo -->
+                    <div>
+                        <label for="register-name">Nombre completo:</label>
+                        <input type="text" id="register-name" placeholder="Tu nombre" required>
+                    </div>
+
+                    <!-- Campo: Correo electrónico -->
+                    <div>
+                        <label for="register-email">Correo electrónico:</label>
+                        <input type="email" id="register-email" placeholder="ejemplo@correo.com" required>
+                    </div>
+
+                    <!-- Campo: Contraseña -->
+                    <div>
+                        <label for="register-password">Contraseña:</label>
+                        <input type="password" id="register-password" placeholder="Mínimo 6 caracteres" required>
+                    </div>
+
+                    <!-- Campo: Confirmar contraseña -->
+                    <div>
+                        <label for="register-confirm-password">Confirmar contraseña:</label>
+                        <input type="password" id="register-confirm-password" placeholder="Repite tu contraseña" required>
+                    </div>
+
+                    <!-- Botón para enviar el formulario -->
+                    <button type="submit">Registrarse</button>
+                </form>
+
+                <!-- Enlace para volver al login -->
+                <p>
+                    ¿Ya tienes cuenta? <a href="#" id="show-login">Inicia sesión</a>
+                </p>
+            </div>
+
+            <!-- ===== FORMULARIO DE RECUPERACIÓN ===== -->
+            <div id="recover-container" style="display: none;">
+                <h2>Recuperar Contraseña</h2>
+                <form id="recover-form">
+                    <!-- Campo: Correo electrónico -->
+                    <div>
+                        <label for="recover-email">Correo electrónico:</label>
+                        <input type="email" id="recover-email" placeholder="ejemplo@correo.com" required>
+                    </div>
+
+                    <!-- Botón para enviar el formulario -->
+                    <button type="submit">Enviar enlace de recuperación</button>
+                </form>
+
+                <!-- Enlace para volver al login -->
+                <p>
+                    <a href="#" id="show-login-from-recover">Volver al inicio de sesión</a>
+                </p>
+            </div>
+
+        </section>
+
+        <!-- ========== PIE DE PÁGINA ========== -->
+        <footer>
+            <p>© 2026 - Actividad #2 - Rick and Morty System</p>
+        </footer>
+
+    </div>
+
+    <script src="./js/auth.js"></script>
+
+    <!-- Archivo de temas (NUEVO) -->
+    <script src="./js/theme.js"></script>
+
+    <script>
+        // Verificar si el navegador soporta Service Workers
+        if ('serviceWorker' in navigator) {
+            // Registrar el Service Worker
+            navigator.serviceWorker.register('./sw.js')
+                .then(function(registration) {
+                    console.log('✅ Service Worker registrado con éxito:', registration);
+                })
+                .catch(function(error) {
+                    console.log('❌ Error al registrar Service Worker:', error);
+                });
+        } else {
+            console.log('⚠️ Este navegador no soporta Service Workers');
+        }
+    </script>
+
+</body>
+</html>

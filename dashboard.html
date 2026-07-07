@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rick and Morty - Dashboard</title>
+
+    <link rel="stylesheet" href="./css/styles.css">
+    
+    <!-- Estilos específicos del dashboard -->
+    <link rel="stylesheet" href="./css/dashboard.css">
+    
+</head>
+<body>
+
+    <div id="dashboard">
+
+        <!-- ========== ENCABEZADO Y NAVEGACIÓN ========== -->
+        <header id="dashboard-header">
+            <div class="header-content">
+                <!-- Título de la aplicación -->
+                <h1>🪐 Rick and Morty</h1>
+                
+                <!-- Información del usuario y botón de cierre -->
+                <div class="user-info">
+                    <span id="user-name">👤 Usuario</span>
+                        <button id="theme-toggle" class="theme-btn">🌙</button>
+                    <button id="logout-btn">Cerrar Sesión</button>
+                </div>
+            </div>
+            
+            <!-- Navegación entre secciones -->
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#" id="nav-characters" class="active">Personajes</a></li>
+                    <li><a href="#" id="nav-episodes">Episodios</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- ========== CONTENIDO PRINCIPAL ========== -->
+        <main id="main-content">
+
+            <!-- ===== SECCIÓN DE PERSONAJES ===== -->
+            <section id="characters-section" class="section-active">
+                <!-- Título y controles -->
+                <div class="section-header">
+                    <h2>Personajes</h2>
+                    <div class="controls">
+                        <!-- Buscador en tiempo real -->
+                        <input type="text" id="character-search" placeholder="🔍 Buscar personaje...">
+                        <!-- Botón para recargar desde la API -->
+                        <button id="refresh-characters">🔄 Recargar</button>
+                    </div>
+                </div>
+
+                <!-- Tabla de personajes -->
+                <div class="table-container">
+                    <table id="characters-table">
+                        <thead>
+                            <tr>
+                                <!-- Cada columna tiene un botón para ordenar -->
+                                <th><button class="sort-btn" data-column="id">ID ⬍</button></th>
+                                <th><button class="sort-btn" data-column="name">Nombre ⬍</button></th>
+                                <th><button class="sort-btn" data-column="species">Especie ⬍</button></th>
+                                <th><button class="sort-btn" data-column="gender">Género ⬍</button></th>
+                                <th><button class="sort-btn" data-column="type">Tipo ⬍</button></th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="characters-tbody">
+                            <!-- Los personajes se cargarán aquí con JavaScript -->
+                            <tr>
+                                <td colspan="6" class="loading-message">⏳ Cargando personajes...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ===== SECCIÓN DE EPISODIOS ===== -->
+            <section id="episodes-section" class="section-hidden">
+                <!-- Título y controles -->
+                <div class="section-header">
+                    <h2>Episodios</h2>
+                    <div class="controls">
+                        <!-- Buscador en tiempo real -->
+                        <input type="text" id="episode-search" placeholder="🔍 Buscar episodio...">
+                        <!-- Botón para recargar desde la API -->
+                        <button id="refresh-episodes">🔄 Recargar</button>
+                    </div>
+                </div>
+
+                <!-- Tabla de episodios -->
+                <div class="table-container">
+                    <table id="episodes-table">
+                        <thead>
+                            <tr>
+                                <!-- Cada columna tiene un botón para ordenar -->
+                                <th><button class="sort-btn" data-column="id">ID ⬍</button></th>
+                                <th><button class="sort-btn" data-column="name">Nombre ⬍</button></th>
+                                <th><button class="sort-btn" data-column="air_date">Fecha de Emisión ⬍</button></th>
+                                <th><button class="sort-btn" data-column="episode">Código ⬍</button></th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="episodes-tbody">
+                            <!-- Los episodios se cargarán aquí con JavaScript -->
+                            <tr>
+                                <td colspan="5" class="loading-message">⏳ Cargando episodios...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ========== PIE DE PÁGINA ========== -->
+        <footer id="dashboard-footer">
+            <p>© 2026 - Actividad #2 - Rick and Morty System</p>
+            <div id="online-status">🟢 En línea</div>
+        </footer>
+
+    </div>
+
+    <div id="modal" class="modal-hidden">
+        <div class="modal-content">
+            <!-- Encabezado del modal -->
+            <div class="modal-header">
+                <h3 id="modal-title">Detalle</h3>
+                <button id="modal-close">✕</button>
+            </div>
+            
+            <!-- Cuerpo del modal -->
+            <div id="modal-body">
+                <!-- El contenido se llenará con JavaScript -->
+                <p>Cargando información...</p>
+            </div>
+            
+            <!-- Pie del modal -->
+            <div class="modal-footer">
+                <button id="modal-close-btn">Cerrar</button>
+                <button id="modal-save-btn" style="display: none;">Guardar Cambios</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/auth.js"></script>
+
+    <!-- Archivo de temas (NUEVO) -->
+    <script src="./js/theme.js"></script>
+    
+    <!-- 2. Lógica general del dashboard -->
+    <script src="./js/dashboard.js"></script>
+    
+    <!-- 3. Gestión de personajes -->
+    <script src="./js/characters.js"></script>
+    
+    <!-- 4. Gestión de episodios -->
+    <script src="./js/episodes.js"></script>
+
+    <script>
+        // Verificar si el navegador soporta Service Workers
+        if ('serviceWorker' in navigator) {
+            // Registrar el Service Worker
+            navigator.serviceWorker.register('./sw.js')
+                .then(function(registration) {
+                    console.log('✅ Service Worker registrado con éxito:', registration);
+                })
+                .catch(function(error) {
+                    console.log('❌ Error al registrar Service Worker:', error);
+                });
+        } else {
+            console.log('⚠️ Este navegador no soporta Service Workers');
+        }
+    </script>
+
+</body>
+</html>
